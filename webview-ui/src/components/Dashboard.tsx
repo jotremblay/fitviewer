@@ -3,36 +3,16 @@
  * Displays FIT file data with summary, charts, and map
  */
 
-import { lazy, Suspense } from 'react';
 import { useFitStore } from '../stores/fitStore';
 import SummaryCard from './SummaryCard';
 import ExportPanel from './ExportPanel';
-
-// Lazy load heavy components for better code splitting
-const MapView = lazy(() => import('./MapView'));
-const HeartRateChart = lazy(() => import('./charts/HeartRateChart'));
-const SpeedChart = lazy(() => import('./charts/SpeedChart'));
-const ElevationChart = lazy(() => import('./charts/ElevationChart'));
-const PowerChart = lazy(() => import('./charts/PowerChart'));
-const CadenceChart = lazy(() => import('./charts/CadenceChart'));
-
-// Loading placeholder for charts
-function ChartLoader() {
-  return (
-    <div className="h-48 flex items-center justify-center text-vscode-muted">
-      <div className="animate-pulse">Loading chart...</div>
-    </div>
-  );
-}
-
-// Loading placeholder for map
-function MapLoader() {
-  return (
-    <div className="h-80 flex items-center justify-center bg-vscode-input rounded-lg text-vscode-muted">
-      <div className="animate-pulse">Loading map...</div>
-    </div>
-  );
-}
+// Direct imports - VS Code webviews don't support dynamic imports
+import MapView from './MapView';
+import HeartRateChart from './charts/HeartRateChart';
+import SpeedChart from './charts/SpeedChart';
+import ElevationChart from './charts/ElevationChart';
+import PowerChart from './charts/PowerChart';
+import CadenceChart from './charts/CadenceChart';
 
 /**
  * Format duration in seconds to human-readable string
@@ -171,11 +151,9 @@ export default function Dashboard() {
         <section>
           <h2 className="text-lg font-medium mb-3">GPS Track</h2>
           <div className="rounded-lg overflow-hidden border border-vscode">
-            <Suspense fallback={<MapLoader />}>
-              <div className="h-80">
-                <MapView />
-              </div>
-            </Suspense>
+            <div className="h-80">
+              <MapView />
+            </div>
           </div>
         </section>
       )}
@@ -188,11 +166,9 @@ export default function Dashboard() {
           {records.some(r => r.heart_rate) && (
             <div className="bg-vscode-input rounded-lg p-4 border border-vscode">
               <h3 className="text-sm font-medium mb-2 text-vscode-muted">Heart Rate</h3>
-              <Suspense fallback={<ChartLoader />}>
-                <div className="h-48">
-                  <HeartRateChart />
-                </div>
-              </Suspense>
+              <div className="h-48">
+                <HeartRateChart />
+              </div>
             </div>
           )}
 
@@ -200,11 +176,9 @@ export default function Dashboard() {
           {records.some(r => r.speed || r.enhanced_speed) && (
             <div className="bg-vscode-input rounded-lg p-4 border border-vscode">
               <h3 className="text-sm font-medium mb-2 text-vscode-muted">Speed</h3>
-              <Suspense fallback={<ChartLoader />}>
-                <div className="h-48">
-                  <SpeedChart />
-                </div>
-              </Suspense>
+              <div className="h-48">
+                <SpeedChart />
+              </div>
             </div>
           )}
 
@@ -212,11 +186,9 @@ export default function Dashboard() {
           {records.some(r => r.altitude || r.enhanced_altitude) && (
             <div className="bg-vscode-input rounded-lg p-4 border border-vscode">
               <h3 className="text-sm font-medium mb-2 text-vscode-muted">Elevation</h3>
-              <Suspense fallback={<ChartLoader />}>
-                <div className="h-48">
-                  <ElevationChart />
-                </div>
-              </Suspense>
+              <div className="h-48">
+                <ElevationChart />
+              </div>
             </div>
           )}
 
@@ -224,11 +196,9 @@ export default function Dashboard() {
           {hasPowerData && (
             <div className="bg-vscode-input rounded-lg p-4 border border-vscode">
               <h3 className="text-sm font-medium mb-2 text-vscode-muted">Power</h3>
-              <Suspense fallback={<ChartLoader />}>
-                <div className="h-48">
-                  <PowerChart />
-                </div>
-              </Suspense>
+              <div className="h-48">
+                <PowerChart />
+              </div>
             </div>
           )}
 
@@ -236,11 +206,9 @@ export default function Dashboard() {
           {records.some(r => r.cadence) && (
             <div className="bg-vscode-input rounded-lg p-4 border border-vscode">
               <h3 className="text-sm font-medium mb-2 text-vscode-muted">Cadence</h3>
-              <Suspense fallback={<ChartLoader />}>
-                <div className="h-48">
-                  <CadenceChart />
-                </div>
-              </Suspense>
+              <div className="h-48">
+                <CadenceChart />
+              </div>
             </div>
           )}
         </div>

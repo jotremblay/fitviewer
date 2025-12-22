@@ -68,9 +68,9 @@ All core features have been implemented and the extension is ready for local use
 ## Remaining Optional Tasks
 
 ### Nice to Have
-- [ ] Add screenshot to media/ folder for marketplace
+- [x] Add screenshot to media/ folder for marketplace
+- [x] Test in Positron IDE
 - [ ] Integration tests with sample FIT files
-- [ ] Test in Positron IDE
 
 ### Future Features (Backlog)
 - [ ] Segments/intervals auto-detection

@@ -245,7 +245,7 @@ export class FitEditorProvider implements vscode.CustomReadonlyEditorProvider<Fi
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'none';
     style-src ${cspSource} 'unsafe-inline';
-    script-src 'nonce-${nonce}';
+    script-src ${cspSource} 'nonce-${nonce}';
     img-src ${cspSource} https://*.tile.openstreetmap.org https://*.tile.opentopomap.org https://server.arcgisonline.com https://*.basemaps.cartocdn.com https://api.mapbox.com data: blob:;
     font-src ${cspSource};
     connect-src https://*.tile.openstreetmap.org https://*.tile.opentopomap.org https://server.arcgisonline.com https://*.basemaps.cartocdn.com https://api.mapbox.com;
@@ -287,7 +287,7 @@ export class FitEditorProvider implements vscode.CustomReadonlyEditorProvider<Fi
       return false;
     };
   </script>
-  <script nonce="${nonce}" src="${scriptUri}"></script>
+  <script nonce="${nonce}" type="module" src="${scriptUri}"></script>
 </body>
 </html>`;
   }
