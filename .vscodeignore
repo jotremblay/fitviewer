@@ -1,0 +1,44 @@
+# Secret files - NEVER package these
+.env
+.env.*
+
+# Development files
+.vscode/**
+.claude/**
+src/**
+webview-ui/src/**
+webview-ui/node_modules/**
+webview-ui/*.ts
+webview-ui/*.json
+webview-ui/*.js
+webview-ui/*.html
+webview-ui/public/**
+test/**
+scripts/**
+
+# Config files
+.gitignore
+.eslintrc*
+.prettierrc*
+tsconfig.json
+esbuild.config.js
+vitest.config.*
+pnpm-workspace.yaml
+pnpm-lock.yaml
+
+# Documentation (keep README, LICENSE, CHANGELOG)
+DESIGN.md
+TASKS.md
+
+# Build artifacts
+*.map
+**/*.map
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+*.swp
+*.swo
+*~

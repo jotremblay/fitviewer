@@ -1,0 +1,180 @@
+{
+  "name": "fitviewer",
+  "displayName": "FIT Viewer",
+  "description": "View and analyze .FIT fitness files with interactive charts, GPS maps, and export to GPX/TCX/CSV/JSON",
+  "version": "0.1.0",
+  "publisher": "fitviewer",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "fit",
+    "fitness",
+    "garmin",
+    "cycling",
+    "running",
+    "gps",
+    "workout",
+    "strava",
+    "polar",
+    "suunto",
+    "wahoo"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fitviewer/fitviewer"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCustomEditor:fitviewer.fitFile"
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "fitviewer.fitFile",
+        "displayName": "FIT Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.fit"
+          },
+          {
+            "filenamePattern": "*.FIT"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "fitviewer.openFile",
+        "title": "Open FIT File",
+        "category": "FIT Viewer"
+      },
+      {
+        "command": "fitviewer.exportGpx",
+        "title": "Export to GPX",
+        "category": "FIT Viewer"
+      },
+      {
+        "command": "fitviewer.exportTcx",
+        "title": "Export to TCX",
+        "category": "FIT Viewer"
+      },
+      {
+        "command": "fitviewer.exportCsv",
+        "title": "Export to CSV",
+        "category": "FIT Viewer"
+      },
+      {
+        "command": "fitviewer.exportJson",
+        "title": "Export to JSON",
+        "category": "FIT Viewer"
+      }
+    ],
+    "configuration": {
+      "title": "FIT Viewer",
+      "properties": {
+        "fitviewer.units.speed": {
+          "type": "string",
+          "default": "km/h",
+          "enum": [
+            "km/h",
+            "mph",
+            "m/s"
+          ],
+          "description": "Speed unit for display"
+        },
+        "fitviewer.units.distance": {
+          "type": "string",
+          "default": "km",
+          "enum": [
+            "km",
+            "mi",
+            "m"
+          ],
+          "description": "Distance unit for display"
+        },
+        "fitviewer.units.elevation": {
+          "type": "string",
+          "default": "m",
+          "enum": [
+            "m",
+            "ft"
+          ],
+          "description": "Elevation unit for display"
+        },
+        "fitviewer.units.temperature": {
+          "type": "string",
+          "default": "celsius",
+          "enum": [
+            "celsius",
+            "fahrenheit"
+          ],
+          "description": "Temperature unit for display"
+        },
+        "fitviewer.map.style": {
+          "type": "string",
+          "default": "streets",
+          "enum": [
+            "streets",
+            "satellite",
+            "satellite-streets",
+            "outdoors",
+            "light",
+            "dark"
+          ],
+          "enumDescriptions": [
+            "Street map (OpenStreetMap)",
+            "Satellite imagery (ESRI)",
+            "Satellite with road/label overlay",
+            "Outdoor/topographic map",
+            "Light minimal basemap",
+            "Dark minimal basemap"
+          ],
+          "description": "Map style for GPS track display"
+        },
+        "fitviewer.map.mapboxToken": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Mapbox access token for premium map styles. Leave empty to use free alternatives."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "pnpm run compile:extension && pnpm run compile:webview",
+    "compile:extension": "node esbuild.config.js",
+    "compile:webview": "cd webview-ui && pnpm run build",
+    "watch": "concurrently \"pnpm run watch:extension\" \"pnpm run watch:webview\"",
+    "watch:extension": "node esbuild.config.js --watch",
+    "watch:webview": "cd webview-ui && pnpm run dev",
+    "vscode:prepublish": "pnpm run package",
+    "package": "pnpm run compile:extension -- --production && cd webview-ui && pnpm run build",
+    "lint": "eslint src --ext ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "local": "pnpm run compile && npx @vscode/vsce package --no-dependencies && code --install-extension fitviewer-*.vsix --force"
+  },
+  "dependencies": {
+    "fit-file-parser": "^1.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "canvas": "^3.2.0",
+    "concurrently": "^8.2.2",
+    "esbuild": "^0.24.0",
+    "eslint": "^8.54.0",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}

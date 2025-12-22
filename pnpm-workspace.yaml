@@ -1,0 +1,7 @@
+packages:
+  - .
+  - webview-ui
+
+ignoredBuiltDependencies:
+  - canvas
+  - esbuild
