@@ -1,7 +1,10 @@
 const FitParser = require('fit-file-parser').default;
 const fs = require('fs');
+const nodePath = require('path');
 
-const path = process.argv[2] || '/Users/jtremblay/Library/Mobile Documents/iCloud~com~altifondo~HealthFit/Documents/2019-02-16-113906-Running-Jonathan\'s Apple Watch.fit';
+// Default to sample.fit in test/fixtures if no path provided
+const defaultPath = nodePath.join(__dirname, '..', 'test', 'fixtures', 'sample.fit');
+const path = process.argv[2] || defaultPath;
 
 console.log('Testing FIT parser...');
 console.log('File:', path);

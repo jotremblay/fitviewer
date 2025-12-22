@@ -7,6 +7,14 @@ import type { FitRecord, FitSummary, TrackPoint, LapMarker } from '../../../src/
 import type { ConfigPayload, ExportFormat } from '../../../src/types/messages';
 
 /**
+ * Brush selection range (for chart range selection)
+ */
+export interface BrushSelection {
+  startIndex: number;
+  endIndex: number;
+}
+
+/**
  * Store state interface
  */
 interface FitState {
@@ -25,6 +33,10 @@ interface FitState {
   activeTab: 'overview' | 'charts' | 'map' | 'laps';
   isLoading: boolean;
   error: string | null;
+
+  // Cross-component synchronization state
+  hoveredRecordIndex: number | null;  // For hover sync between charts and map
+  brushSelection: BrushSelection | null;  // For range selection across charts
 
   // Export state
   exportingFormat: ExportFormat | null;
@@ -48,6 +60,10 @@ interface FitState {
   setExportSuccess: (format: ExportFormat, path: string) => void;
   setExportError: (format: ExportFormat, error: string) => void;
   clearExportStatus: () => void;
+
+  // Cross-component sync actions
+  setHoveredRecord: (index: number | null) => void;
+  setBrushSelection: (selection: BrushSelection | null) => void;
 }
 
 /**
@@ -65,6 +81,8 @@ export const useFitStore = create<FitState>((set) => ({
   activeTab: 'overview',
   isLoading: true,
   error: null,
+  hoveredRecordIndex: null,
+  brushSelection: null,
   exportingFormat: null,
   exportSuccess: null,
   exportError: null,
@@ -112,4 +130,8 @@ export const useFitStore = create<FitState>((set) => ({
     exportSuccess: null,
     exportError: null,
   }),
+
+  // Cross-component sync actions
+  setHoveredRecord: (index) => set({ hoveredRecordIndex: index }),
+  setBrushSelection: (selection) => set({ brushSelection: selection }),
 }));

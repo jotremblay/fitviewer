@@ -139,6 +139,31 @@ pnpm test
 2. Open a `.fit` file from your Garmin/Wahoo/etc.
 3. Verify: summary cards, charts, map, export buttons
 
+### Feature Testing Checklist (v1.0)
+
+**Cross-Component Synchronization**
+- [ ] Hover over any chart → map shows marker at that position
+- [ ] Hover over map track → all charts show reference line at that time
+- [ ] Drag brush on any chart → all charts sync to same range
+- [ ] Brush selection → map highlights selected segment in yellow
+
+**Gradient Track**
+- [ ] Click track color picker (next to map style)
+- [ ] Switch between Speed, Heart Rate, Elevation, Power, Solid
+- [ ] Verify color legend appears at bottom of map
+- [ ] Verify options only show for available data
+
+**Keyboard Shortcuts**
+- [ ] Press `?` → keyboard help modal appears
+- [ ] Press `←/→` → hover position moves through data
+- [ ] Press `Shift + ←/→` → jumps 10% through activity
+- [ ] Press `Escape` → clears hover and brush selection
+
+**Loading & Empty States**
+- [ ] Large files show skeleton loader while parsing
+- [ ] Indoor activity shows "No GPS Data" message
+- [ ] Activity without HR shows appropriate empty state
+
 ---
 
 ## Configuration

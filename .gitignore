@@ -20,6 +20,9 @@ npm-debug.log*
 # Test coverage
 coverage/
 
+# Test fixtures (large binary files)
+test/fixtures/*.fit
+
 # Environment
 .env
 .env.local

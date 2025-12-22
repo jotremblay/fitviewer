@@ -3,9 +3,14 @@
  * Displays FIT file data with summary, charts, and map
  */
 
+import { useState } from 'react';
 import { useFitStore } from '../stores/fitStore';
 import SummaryCard from './SummaryCard';
 import ExportPanel from './ExportPanel';
+import { SkeletonDashboard } from './SkeletonLoader';
+import { ParseError, NoGpsData } from './EmptyState';
+import KeyboardHelpModal from './KeyboardHelpModal';
+import useKeyboardShortcuts from '../hooks/useKeyboardShortcuts';
 // Direct imports - VS Code webviews don't support dynamic imports
 import MapView from './MapView';
 import HeartRateChart from './charts/HeartRateChart';
@@ -52,8 +57,30 @@ function getSportIcon(sport: string): string {
 }
 
 export default function Dashboard() {
-  const { summary, records, trackPoints, laps, fileName } = useFitStore();
+  const { summary, records, trackPoints, laps, fileName, isLoading, error, brushSelection, setBrushSelection } = useFitStore();
+  const [showKeyboardHelp, setShowKeyboardHelp] = useState(false);
 
+  // Reset brush selection
+  const handleResetSelection = () => {
+    setBrushSelection(null);
+  };
+
+  // Enable keyboard shortcuts
+  useKeyboardShortcuts({
+    onShowHelp: () => setShowKeyboardHelp(true),
+  });
+
+  // Show loading skeleton while parsing
+  if (isLoading) {
+    return <SkeletonDashboard />;
+  }
+
+  // Show error state if parsing failed
+  if (error) {
+    return <ParseError message={error} />;
+  }
+
+  // No data yet
   if (!summary) return null;
 
   // Check if we have power data
@@ -80,7 +107,36 @@ export default function Dashboard() {
             </p>
           </div>
         </div>
-        <ExportPanel />
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setShowKeyboardHelp(true)}
+            className="p-2 hover:bg-[color:var(--vscode-list-hoverBackground)] rounded"
+            title="Keyboard shortcuts (?)"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M6 8h.001" />
+              <path d="M10 8h.001" />
+              <path d="M14 8h.001" />
+              <path d="M18 8h.001" />
+              <path d="M8 12h.001" />
+              <path d="M12 12h.001" />
+              <path d="M16 12h.001" />
+              <path d="M7 16h10" />
+            </svg>
+          </button>
+          <ExportPanel />
+        </div>
       </header>
 
       {/* Summary Cards Grid */}
@@ -147,20 +203,47 @@ export default function Dashboard() {
       </section>
 
       {/* Map Section */}
-      {trackPoints.length > 0 && (
-        <section>
-          <h2 className="text-lg font-medium mb-3">GPS Track</h2>
-          <div className="rounded-lg overflow-hidden border border-vscode">
-            <div className="h-80">
-              <MapView />
-            </div>
+      <section>
+        <h2 className="text-lg font-medium mb-3">GPS Track</h2>
+        <div className="rounded-lg overflow-hidden border border-vscode">
+          <div className="h-80">
+            {trackPoints.length > 0 ? <MapView /> : <NoGpsData />}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {/* Charts Section */}
       <section>
-        <h2 className="text-lg font-medium mb-3">Activity Data</h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-medium">Activity Data</h2>
+          {brushSelection && (
+            <button
+              onClick={handleResetSelection}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded
+                bg-[color:var(--vscode-button-secondaryBackground)]
+                hover:bg-[color:var(--vscode-button-secondaryHoverBackground)]
+                text-[color:var(--vscode-button-secondaryForeground)]
+                border border-[color:var(--vscode-button-border,transparent)]"
+              title="Reset to full range (Escape)"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Reset Selection
+            </button>
+          )}
+        </div>
         <div className="space-y-4">
           {/* Heart Rate Chart */}
           {records.some(r => r.heart_rate) && (
@@ -244,7 +327,20 @@ export default function Dashboard() {
       {/* Footer */}
       <footer className="text-center text-vscode-muted text-sm py-4">
         {summary.recordCount.toLocaleString()} data points • {summary.lapCount} laps
+        <span className="mx-2">•</span>
+        <button
+          onClick={() => setShowKeyboardHelp(true)}
+          className="text-[color:var(--vscode-textLink-foreground)] hover:underline"
+        >
+          Keyboard shortcuts
+        </button>
       </footer>
+
+      {/* Keyboard Help Modal */}
+      <KeyboardHelpModal
+        isOpen={showKeyboardHelp}
+        onClose={() => setShowKeyboardHelp(false)}
+      />
     </div>
   );
 }

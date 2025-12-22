@@ -29,10 +29,12 @@ pnpm-lock.yaml
 # Documentation (keep README, LICENSE, CHANGELOG)
 DESIGN.md
 TASKS.md
+DEVELOPMENT.md
 
 # Build artifacts
 *.map
 **/*.map
+**/*.tsbuildinfo
 
 # OS files
 .DS_Store

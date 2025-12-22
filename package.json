@@ -2,8 +2,8 @@
   "name": "fitviewer",
   "displayName": "FIT Viewer",
   "description": "View and analyze .FIT fitness files with interactive charts, GPS maps, and export to GPX/TCX/CSV/JSON",
-  "version": "0.1.0",
-  "publisher": "fitviewer",
+  "version": "1.0.0",
+  "publisher": "JonathanTremblay",
   "license": "MIT",
   "icon": "media/icon.png",
   "engines": {
@@ -28,7 +28,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/fitviewer/fitviewer"
+    "url": "https://github.com/jotremblay/fitviewer"
   },
   "main": "./dist/extension.js",
   "activationEvents": [

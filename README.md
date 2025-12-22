@@ -73,7 +73,7 @@ Configure the extension in VS Code settings:
 ### Setup
 ```bash
 # Clone the repository
-git clone https://github.com/fitviewer/fitviewer.git
+git clone https://github.com/jotremblay/fitviewer.git
 cd fitviewer
 
 # Install dependencies
@@ -106,8 +106,7 @@ fitviewer/
 │       ├── components/     # React components
 │       ├── stores/         # Zustand state
 │       └── hooks/          # Custom hooks
-├── DESIGN.md               # Architecture documentation
-└── TASKS.md                # Task breakdown
+└── DEVELOPMENT.md          # Development guide
 ```
 
 ## Technology Stack
