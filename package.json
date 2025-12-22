@@ -169,11 +169,9 @@
     "@types/vscode": "^1.85.0",
     "@typescript-eslint/eslint-plugin": "^6.13.0",
     "@typescript-eslint/parser": "^6.13.0",
-    "canvas": "^3.2.0",
     "concurrently": "^8.2.2",
     "esbuild": "^0.24.0",
     "eslint": "^8.54.0",
-    "pngjs": "^7.0.0",
     "typescript": "^5.7.0",
     "vitest": "^2.1.0"
   }
